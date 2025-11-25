@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+
+    <!-- Tipografía estilo carta -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #aee1ff, #2b6cb0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+        }
+
+        /* Brillitos */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: sparkle 3s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0.5); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.5); opacity: 0.6; }
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            animation: fadein 1s ease-in-out;
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .magic-card {
+            width: 260px;
+            height: 180px;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.4);
+            cursor: pointer;
+            position: relative;
+            color: #083c5d;
+            font-size: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: float 4s infinite ease-in-out;
+            transition: transform 0.3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Efecto mágico al pasar el mouse */
+        .magic-card:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 35px rgba(255,255,255,0.7);
+        }
+
+        .gold { background: radial-gradient(circle, #ffef9a, #e1ac00); }
+        .sky  { background: linear-gradient(to bottom, #d4f0ff, #8fcff6); }
+        .sea  { background: linear-gradient(to bottom, #74b2e6, #357dcc); }
+
+        /* Cartas abiertas */
+        .content {
+            display: none;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255,255,255,0.9);
+            animation: rise 0.6s ease forwards;
+            color: #083c5d;
+            text-align: justify;
+            font-size: 22px;
+            line-height: 1.35;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        .content h3 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+            background: #2b6cb0;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Música romántica -->
+    <audio autoplay loop>
+        <source src="https://files.catbox.moe/3c0x7f.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Brillitos generados con JS -->
+    <div id="sparkles"></div>
+
+    <div class="cards-container">
+
+        <!-- CARD 1 -->
+        <div class="magic-card gold" onclick="openCard(1)">
+            💛 Carta 1
+            <div class="content" id="content1">
+                <h3>Mi amor...</h3>
+                <p>
+                Mi niño precioso, tú, que me has dedicado tus días desde que nos conocimos, 
+                que me enseñas a ser mejor mujer y a no caer ante las adversidades. 
+                Tu amor es incomparable, y no hablo solo del amor que siento por ti, 
+                sino del amor que tú eres, cariño. 
+                Representas el epítome del romanticismo. 
+                Eres maravilloso e increíble, un chico dulce y lleno de amor, 
+                lo que cualquier mujer sería feliz de tener… y yo tengo la fortuna de tenerte a mi lado.
+                </p>
+                <div class="close-btn" onclick="closeCard(event,1)">Cerrar</div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="magic-card sky" onclick="openCard(2)">
+            💙 Carta 2
+            <div class="content" id="content2">
+                <h3>Mi vida...</h3>
+                <p>
+                Quiero mejorar constantemente para ser más merecedora de tu amor. 
+                Quiero acompañarte hoy, mañana y siempre. 
+                Eres el hombre de mis ojos y de mi corazón. 
+                La llave de mi corazón ya la tomaste tú, y espero que nunca quieras devolverla. 
+                Gracias por todas las cosas que haces por mí: con cada palabra bonita que me dices, 
+                me provocas más ganas de llorar que la anterior. 
+                Gracias por quedarte incluso cuando estoy siendo un ogro, y aun así me dices: 
+                “Aquí estoy, amor, para ti”.
+                </p>
+                <div class="close-btn" onclick="closeCard(event,2)">Cerrar</div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="magic-card sea" onclick="openCard(3)">
+            💙 Carta 3
+            <div class="content" id="content3">
+                <h3>Mi solecito...</h3>
+                <p>
+                Gracias por llegar a mi vida y enseñarme a vivirla con amor, 
+                cuando antes pensé que las historias bonitas solo existían en las películas. 
+                Me enseñaste que los príncipes sí existen, 
+                y yo puedo decir con el alma que tuve la suerte de toparme con uno. <br><br>
+                Te amo, mi solecito brillante, y nunca dejaré de hacerlo. 
+                Permíteme admirar tu brillo toda la vida, incluso si a veces me ciega, 
+                porque no existe nada más hermoso que amarte.
+                </p>
+                <div class="close-btn" onclick="closeCard(event,3)">Cerrar</div>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+function openCard(n) {
+    document.getElementById("content" + n).style.display = "block";
+}
+
+function closeCard(event, n) {
+    event.stopPropagation();
+    document.getElementById("content" + n).style.display = "none";
+}
+
+/* Crear brillitos mágicos */
+const sparkleContainer = document.getElementById("sparkles");
+
+for (let i = 0; i < 35; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.animationDelay = Math.random() * 3 + "s";
+    sparkleContainer.appendChild(s);
+}
+</script>
+
+</body>
+</html>
